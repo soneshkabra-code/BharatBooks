@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "BharatBooks API Server",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--no-deprecation", "server/index.js"],
+      "port": 5000,
+      "autoPort": true
+    },
+    {
+      "name": "BharatBooks Frontend (Vite)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}

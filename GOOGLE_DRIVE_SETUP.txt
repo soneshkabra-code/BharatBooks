@@ -1,0 +1,89 @@
+================================================================
+  BharatBooks — Google Drive Database Sync Setup Guide
+================================================================
+
+WHAT THIS DOES
+--------------
+• Automatically backs up your database to Google Drive every 10 minutes
+• On startup: loads the latest database from Drive (so data follows you)
+• On shutdown: saves final copy to Drive
+• Drive folder: https://drive.google.com/drive/folders/1ELwVu2vqTYdFZe-HQTLaSY3uisIjZMD9
+
+
+STEP-BY-STEP SETUP
+------------------
+
+STEP 1: Create a Google Cloud Project
+  1. Go to: https://console.cloud.google.com/
+  2. Click "Select a project" → "New Project"
+  3. Name it: BharatBooks
+  4. Click "Create"
+
+STEP 2: Enable Google Drive API
+  1. In Google Cloud Console, go to: APIs & Services → Library
+  2. Search for "Google Drive API"
+  3. Click on it → Click "ENABLE"
+
+STEP 3: Create a Service Account
+  1. Go to: APIs & Services → Credentials
+  2. Click "+ CREATE CREDENTIALS" → "Service account"
+  3. Name: bharatbooks-sync
+  4. Click "Create and Continue" → "Done"
+  5. Click on the service account you just created
+  6. Go to "Keys" tab → "ADD KEY" → "Create new key"
+  7. Choose JSON → Click "CREATE"
+  8. A JSON file will be downloaded to your computer
+
+STEP 4: Place the credentials file
+  1. Rename the downloaded JSON file to: drive-credentials.json
+  2. Copy it to this folder:
+     C:\Users\SONESH KABRA\Desktop\Accounting software\server\data\
+
+STEP 5: Share your Drive folder with the Service Account
+  1. Open the downloaded JSON file with Notepad
+  2. Find the "client_email" field — it looks like:
+     bharatbooks-sync@yourproject.iam.gserviceaccount.com
+  3. Go to your Google Drive folder:
+     https://drive.google.com/drive/folders/1ELwVu2vqTYdFZe-HQTLaSY3uisIjZMD9
+  4. Right-click the folder → "Share"
+  5. Paste the client_email address
+  6. Set permission to "Editor"
+  7. Click "Send"
+
+STEP 6: Restart BharatBooks
+  1. Double-click "Stop BharatBooks.vbs"
+  2. Double-click "Start BharatBooks.vbs"
+  3. In the server window (BharatBooks-Server), you should see:
+     [Drive] Connected to Google Drive ✓
+     [Drive] DB uploaded (startup) at ... ✓
+
+
+WHAT YOU'LL SEE IN THE SERVER WINDOW
+-------------------------------------
+[Drive] Connected to Google Drive ✓
+[Drive] DB uploaded (startup) at 10:30:00 AM ✓
+[Drive] DB uploaded (auto-sync) at 10:40:00 AM ✓
+[Drive] DB uploaded (auto-sync) at 10:50:00 AM ✓
+[Drive] SIGINT received — uploading final DB backup...
+[Drive] DB uploaded (shutdown) at 11:00:00 AM ✓
+
+
+ACCESSING DATA FROM ANOTHER PC
+--------------------------------
+If you want to use BharatBooks on another computer:
+  1. Install Node.js on that PC
+  2. Copy the "Accounting software" folder to that PC
+  3. Place the same drive-credentials.json in server/data/
+  4. Run Start BharatBooks.vbs
+  5. On startup it will automatically download the latest DB from Drive
+
+
+TROUBLESHOOTING
+---------------
+• "Drive not configured" → drive-credentials.json not in server/data/
+• "Permission denied" → Service account email not shared on the Drive folder
+• "invalid_grant" → Credentials file is corrupted, re-download from Google Cloud
+• Data not syncing → Check BharatBooks-Server window for [Drive] log messages
+
+
+================================================================

@@ -1,0 +1,33 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Database files (never commit — persists on server disk / Google Drive)
+server/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Google Drive service account credentials (sensitive!)
+server/data/drive-credentials.json
+**/drive-credentials.json
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Frontend production build (generated on server)
+client/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Uploads (user files)
+server/uploads/*
+!server/uploads/.gitkeep

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BharatBooks – Employee Run Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #f8fafc; }
+  @media print {
+    body { background: white; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+    .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+  }
+
+  .cover { background: linear-gradient(135deg, #1e40af, #7c3aed); color: white; padding: 60px 40px; text-align: center; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .cover .logo-circle { width: 100px; height: 100px; background: rgba(255,255,255,0.15); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 48px; margin-bottom: 24px; }
+  .cover h1 { font-size: 42px; font-weight: 800; letter-spacing: -1px; }
+  .cover h2 { font-size: 20px; font-weight: 400; opacity: 0.85; margin-top: 8px; }
+  .cover .subtitle { margin-top: 20px; font-size: 14px; opacity: 0.7; }
+  .cover .badge { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 6px 20px; font-size: 13px; margin-top: 16px; }
+
+  .toc { padding: 40px; max-width: 900px; margin: 0 auto; }
+  .toc h2 { font-size: 22px; font-weight: 700; color: #1e40af; border-bottom: 3px solid #1e40af; padding-bottom: 8px; margin-bottom: 20px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toc-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .toc-num { width: 26px; height: 26px; background: #1e40af; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .toc-item span { font-size: 14px; }
+
+  .section { padding: 40px; max-width: 900px; margin: 0 auto; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .section-num { width: 40px; height: 40px; background: linear-gradient(135deg, #1e40af, #7c3aed); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .section h2 { font-size: 24px; font-weight: 700; color: #1e293b; }
+  .section p { font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 12px; }
+
+  .card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 20px; }
+  .card-header { padding: 14px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 600; font-size: 15px; color: #334155; display: flex; align-items: center; gap-8: 8px; }
+  .card-body { padding: 20px; }
+
+  .step { display: flex; gap: 12px; margin-bottom: 16px; }
+  .step-num { width: 28px; height: 28px; background: #dbeafe; color: #1e40af; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .step-content { flex: 1; }
+  .step-content strong { display: block; font-size: 14px; color: #1e293b; margin-bottom: 3px; }
+  .step-content p { font-size: 13px; color: #64748b; margin: 0; }
+
+  .mockup { background: white; border: 2px solid #e2e8f0; border-radius: 12px; overflow: hidden; margin: 16px 0; }
+  .mockup-bar { background: #1e40af; padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
+  .mockup-bar span { color: white; font-size: 13px; font-weight: 600; }
+  .mockup-body { padding: 16px; background: #f1f5f9; }
+
+  /* Fake UI mockups */
+  .ui-nav { background: #1e3a8a; color: white; padding: 12px 16px; font-size: 13px; border-radius: 8px; margin-bottom: 8px; }
+  .ui-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .ui-box { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; flex: 1; }
+  .ui-box-title { font-size: 11px; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ui-box-val { font-size: 20px; font-weight: 700; color: #1e293b; margin-top: 4px; }
+  .ui-btn { display: inline-flex; align-items: center; gap: 6px; background: #1e40af; color: white; padding: 8px 16px; border-radius: 7px; font-size: 13px; font-weight: 600; }
+  .ui-btn-sm { padding: 5px 12px; font-size: 12px; }
+  .ui-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #475569; background: white; width: 100%; }
+  .ui-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .ui-table th { background: #1e293b; color: white; padding: 6px 10px; text-align: left; }
+  .ui-table td { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; }
+  .ui-table tr:last-child td { border: none; }
+  .ui-table tr:nth-child(even) td { background: #f8fafc; }
+  .badge { display: inline-flex; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .badge-green { background: #dcfce7; color: #16a34a; }
+  .badge-orange { background: #fed7aa; color: #ea580c; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-red { background: #fee2e2; color: #dc2626; }
+
+  .tip-box { background: #eff6ff; border-left: 4px solid #1e40af; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .tip-box p { font-size: 13px; color: #1e40af; margin: 0; }
+  .warn-box { background: #fefce8; border-left: 4px solid #ca8a04; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .warn-box p { font-size: 13px; color: #854d0e; margin: 0; }
+
+  .divider { height: 1px; background: linear-gradient(to right, #e2e8f0, transparent); margin: 30px 0; }
+
+  .icon { font-size: 20px; }
+
+  .print-btn { position: fixed; bottom: 24px; right: 24px; background: #1e40af; color: white; border: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(30,64,175,0.4); display: flex; align-items: center; gap: 8px; }
+  .print-btn:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="logo-circle">₹</div>
+  <h1>BharatBooks</h1>
+  <h2>Employee Run Guide</h2>
+  <p class="subtitle">Complete step-by-step guide for daily operations</p>
+  <div class="badge">GST Compliant · Version 1.0 · March 2026</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-num">1</div><span>Getting Started & Login</span></div>
+    <div class="toc-item"><div class="toc-num">2</div><span>Dashboard Overview</span></div>
+    <div class="toc-item"><div class="toc-num">3</div><span>Creating a Sales Invoice</span></div>
+    <div class="toc-item"><div class="toc-num">4</div><span>Recording a Purchase Bill</span></div>
+    <div class="toc-item"><div class="toc-num">5</div><span>Managing Customers & Vendors</span></div>
+    <div class="toc-item"><div class="toc-num">6</div><span>Banking & Transactions</span></div>
+    <div class="toc-item"><div class="toc-num">7</div><span>GST Returns (GSTR-1 & GSTR-3B)</span></div>
+    <div class="toc-item"><div class="toc-num">8</div><span>Reports (P&L, Balance Sheet)</span></div>
+    <div class="toc-item"><div class="toc-num">9</div><span>Company Settings & Logo</span></div>
+    <div class="toc-item"><div class="toc-num">10</div><span>Backup & Data Safety</span></div>
+    <div class="toc-item"><div class="toc-num">11</div><span>Mobile App (Android)</span></div>
+    <div class="toc-item"><div class="toc-num">12</div><span>Common Problems & Solutions</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: GETTING STARTED -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>Getting Started & Login</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🌐 How to Open BharatBooks</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>On the office computer</strong><p>Open any browser (Chrome recommended) and go to: <strong>http://localhost:5173</strong></p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>On your mobile or another computer</strong><p>Find your computer's IP address (Settings → WiFi → IP). Then open: <strong>http://[your-IP]:5173</strong> — Example: http://192.168.1.5:5173</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Make sure the server is running</strong><p>The server must be started first. Run <code>npm run dev</code> in both server and client folders, OR use the launch configuration.</p></div></div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-bar"><span>🔒 BharatBooks Login</span></div>
+    <div class="mockup-body">
+      <div style="max-width:340px;margin:0 auto;background:white;padding:28px;border-radius:12px;border:1px solid #e2e8f0;">
+        <div style="text-align:center;margin-bottom:20px;">
+          <div style="font-size:32px;margin-bottom:8px;">₹</div>
+          <div style="font-size:18px;font-weight:700;">Welcome to BharatBooks</div>
+          <div style="font-size:12px;color:#64748b;">Sign in to your account</div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:4px;">Username</div>
+          <div class="ui-input" style="color:#1e293b;">admin</div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:4px;">Password</div>
+          <div class="ui-input" style="color:#1e293b;">••••••••</div>
+        </div>
+        <div class="ui-btn" style="width:100%;justify-content:center;">Sign In</div>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:#64748b;">Default: admin / admin123</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box"><p>💡 <strong>Tip:</strong> Change the default password immediately after first login via Settings → Company Settings.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: DASHBOARD -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Dashboard Overview</h2>
+  </div>
+  <p>The Dashboard shows your business at a glance — revenue, expenses, GST status, and recent transactions.</p>
+
+  <div class="mockup">
+    <div class="mockup-bar"><span>📊 Dashboard – BharatBooks</span></div>
+    <div class="mockup-body">
+      <!-- Top nav simulation -->
+      <div class="ui-nav">≡  BharatBooks &nbsp;&nbsp; Dashboard | Sales | Purchases | GST | Banking | Reports | Settings</div>
+
+      <!-- KPI cards -->
+      <div class="ui-row">
+        <div class="ui-box">
+          <div class="ui-box-title">This Month Revenue</div>
+          <div class="ui-box-val" style="color:#16a34a;">₹2,45,000</div>
+          <div style="font-size:11px;color:#16a34a;margin-top:2px;">↑ 12% vs last month</div>
+        </div>
+        <div class="ui-box">
+          <div class="ui-box-title">GST Payable</div>
+          <div class="ui-box-val" style="color:#1e40af;">₹18,250</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">Due: 20th of month</div>
+        </div>
+        <div class="ui-box">
+          <div class="ui-box-title">Receivables</div>
+          <div class="ui-box-val" style="color:#ea580c;">₹62,400</div>
+          <div style="font-size:11px;color:#ea580c;margin-top:2px;">3 overdue invoices</div>
+        </div>
+        <div class="ui-box">
+          <div class="ui-box-title">Payables</div>
+          <div class="ui-box-val" style="color:#dc2626;">₹31,800</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">2 bills pending</div>
+        </div>
+      </div>
+      <!-- Recent invoices -->
+      <div style="background:white;border-radius:8px;padding:12px;border:1px solid #e2e8f0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Recent Invoices</div>
+        <table class="ui-table">
+          <thead><tr><th>Invoice #</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>INV-2026-001</td><td>Sharma Traders</td><td>₹45,900</td><td><span class="badge badge-green">Paid</span></td></tr>
+            <tr><td>INV-2026-002</td><td>Gupta Enterprises</td><td>₹28,320</td><td><span class="badge badge-orange">Pending</span></td></tr>
+            <tr><td>INV-2026-003</td><td>Mehta & Co.</td><td>₹15,750</td><td><span class="badge badge-blue">Draft</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🗺️ Navigation Guide</div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+        <div style="padding:8px;background:#f8fafc;border-radius:6px;"><strong>📈 Sales</strong><br/><span style="color:#64748b;">Invoices, Credit Notes</span></div>
+        <div style="padding:8px;background:#f8fafc;border-radius:6px;"><strong>🛒 Purchases</strong><br/><span style="color:#64748b;">Bills, Vendor Payments</span></div>
+        <div style="padding:8px;background:#f8fafc;border-radius:6px;"><strong>🧾 GST</strong><br/><span style="color:#64748b;">GSTR-1, GSTR-3B, TDS</span></div>
+        <div style="padding:8px;background:#f8fafc;border-radius:6px;"><strong>🏦 Banking</strong><br/><span style="color:#64748b;">Accounts, Transactions, Statements</span></div>
+        <div style="padding:8px;background:#f8fafc;border-radius:6px;"><strong>📊 Reports</strong><br/><span style="color:#64748b;">P&amp;L, Balance Sheet, Receivables</span></div>
+        <div style="padding:8px;background:#f8fafc;border-radius:6px;"><strong>👥 Masters</strong><br/><span style="color:#64748b;">Customers, Vendors, Items</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: SALES INVOICE -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>Creating a Sales Invoice</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📝 Step-by-Step: New Invoice</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Sales → Invoices → New Invoice</strong><p>Click the "New Invoice" button in the top-right corner</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Select or type customer name</strong><p>Start typing — existing customers appear in dropdown. For new customer, type the name and fill GSTIN if registered.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Set invoice date & due date</strong><p>Invoice date defaults to today. Set due date for payment tracking.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Add items</strong><p>Click "Add Item". For each item: Description, HSN/SAC code, Quantity, Rate, GST%. The system auto-calculates CGST/SGST or IGST based on whether it's inter-state.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Save & Print</strong><p>Click "Save Invoice". Then click "Print" to get a printable PDF with your company logo.</p></div></div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-bar"><span>📄 New Invoice</span></div>
+    <div class="mockup-body">
+      <div style="background:white;border-radius:8px;padding:16px;border:1px solid #e2e8f0;">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:16px;">
+          <div>
+            <div style="font-size:16px;font-weight:700;">New Tax Invoice</div>
+          </div>
+          <div class="ui-btn ui-btn-sm">💾 Save Invoice</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+          <div><div style="font-size:11px;color:#64748b;font-weight:600;">CUSTOMER</div><div class="ui-input" style="margin-top:4px;">Sharma Traders Pvt Ltd</div></div>
+          <div><div style="font-size:11px;color:#64748b;font-weight:600;">INVOICE DATE</div><div class="ui-input" style="margin-top:4px;">17-03-2026</div></div>
+          <div><div style="font-size:11px;color:#64748b;font-weight:600;">CUSTOMER GSTIN</div><div class="ui-input" style="margin-top:4px;font-family:monospace;">27AAPCS1234A1Z5</div></div>
+          <div><div style="font-size:11px;color:#64748b;font-weight:600;">DUE DATE</div><div class="ui-input" style="margin-top:4px;">17-04-2026</div></div>
+        </div>
+        <table class="ui-table">
+          <thead><tr><th>Description</th><th>HSN</th><th>Qty</th><th>Rate</th><th>GST%</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Steel Pipes 2"</td><td>7306</td><td>100 Nos</td><td>₹250</td><td>18%</td><td>₹29,500</td></tr>
+            <tr><td>MS Angles 40×40</td><td>7216</td><td>50 Kg</td><td>₹80</td><td>18%</td><td>₹4,720</td></tr>
+          </tbody>
+        </table>
+        <div style="text-align:right;margin-top:8px;font-size:13px;">
+          <div>Taxable: ₹28,810</div>
+          <div>CGST 9%: ₹2,593 &nbsp; SGST 9%: ₹2,593</div>
+          <div style="font-weight:700;font-size:15px;margin-top:4px;">Total: ₹33,996</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box"><p>💡 <strong>GST Auto-calculation:</strong> If the customer's state is different from your company's state, the system automatically uses IGST instead of CGST+SGST.</p></div>
+  <div class="warn-box"><p>⚠️ <strong>Important:</strong> Always enter the correct HSN/SAC code. Incorrect codes can cause GST return mismatches.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: PURCHASES -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>Recording a Purchase Bill</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🛒 Step-by-Step: New Purchase Bill</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Purchases → Bills → New Bill</strong><p>Click "New Bill" button</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Enter Vendor name and Bill Number</strong><p>Bill number from the vendor's invoice. Enter their GSTIN for ITC (Input Tax Credit) eligibility.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Enter bill date and due date</strong><p>Bill date = date on vendor's invoice. Due date = payment due date.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Add items with GST</strong><p>Add each item, HSN code, quantity, rate, and GST%. The GST paid to vendor becomes your Input Tax Credit.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Save</strong><p>Click "Save Bill". This records the expense and ITC in your books.</p></div></div>
+    </div>
+  </div>
+
+  <div class="tip-box"><p>💡 <strong>ITC Tip:</strong> GST paid on purchases (Input Tax Credit) is automatically offset against GST collected on sales when you file GSTR-3B.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: CUSTOMERS & VENDORS -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>Managing Customers & Vendors</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">👥 Adding a New Customer</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Masters → Customers → Add Customer</strong><p>Fill in Name, GSTIN (if registered), Address, State, Phone, Email</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Set Opening Balance</strong><p>If this customer already owes you money from before you started using BharatBooks, enter the opening balance.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Save</strong><p>Customer is now available in invoice dropdown with auto-fill of GSTIN and address.</p></div></div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-bar"><span>👥 Customers List</span></div>
+    <div class="mockup-body">
+      <div style="background:white;border-radius:8px;padding:12px;border:1px solid #e2e8f0;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <div class="ui-input" style="width:200px;">🔍 Search customers...</div>
+          <div class="ui-btn ui-btn-sm">+ Add Customer</div>
+        </div>
+        <table class="ui-table">
+          <thead><tr><th>Name</th><th>GSTIN</th><th>City</th><th>Balance</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Sharma Traders</td><td style="font-family:monospace;font-size:11px;">27AAPCS1234A1Z5</td><td>Mumbai</td><td style="color:#dc2626;">₹62,400</td><td><span class="badge badge-blue">Edit</span></td></tr>
+            <tr><td>Gupta Enterprises</td><td style="font-family:monospace;font-size:11px;">07AAPCE5678B2Z1</td><td>Delhi</td><td style="color:#16a34a;">₹0</td><td><span class="badge badge-blue">Edit</span></td></tr>
+            <tr><td>Mehta & Co.</td><td style="color:#94a3b8;font-size:12px;">Unregistered</td><td>Pune</td><td style="color:#dc2626;">₹15,750</td><td><span class="badge badge-blue">Edit</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 6: BANKING -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>Banking & Transactions</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🏦 Recording Bank Transactions</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Banking → Bank Accounts</strong><p>First add your bank account with Account Name, Account Number, IFSC, Opening Balance</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Add Transactions manually</strong><p>Go to Banking → Transactions → Add Transaction. Select account, type (Receipt/Payment/Transfer), amount, party name, category.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Upload Bank Statement (CSV)</strong><p>Go to Banking → Bank Statement → Upload CSV. The system auto-matches transactions. Download the sample CSV format if unsure.</p></div></div>
+    </div>
+  </div>
+
+  <div class="tip-box"><p>💡 <strong>Time-saving tip:</strong> Download your bank statement as CSV from net banking and upload it to BharatBooks. It auto-imports and categorizes transactions.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 7: GST -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>GST Returns (GSTR-1 & GSTR-3B)</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🧾 Filing GSTR-1 (Sales Return)</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to GST → GSTR-1</strong><p>Select the month/quarter and financial year</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Review auto-populated data</strong><p>All invoices created during the period are automatically included. Check B2B (registered customers) vs B2C (unregistered) breakup.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Export JSON for GST Portal</strong><p>Click "Export JSON". Upload this file on gstin.gov.in → Returns → GSTR-1 → Upload JSON.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🧾 Filing GSTR-3B (Monthly Summary)</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to GST → GSTR-3B</strong><p>Select month and year</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Check the auto-calculated summary</strong><p>The system calculates: Output GST (from sales) − Input Tax Credit (from purchases) = Net GST Payable</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Pay GST and mark as filed</strong><p>Pay GST through the GST portal, then mark the return as "Filed" in BharatBooks.</p></div></div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-bar"><span>🧾 GSTR-3B Summary – March 2026</span></div>
+    <div class="mockup-body">
+      <div style="background:white;border-radius:8px;padding:16px;border:1px solid #e2e8f0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div class="ui-box"><div class="ui-box-title">Output GST</div><div class="ui-box-val" style="color:#dc2626;">₹44,220</div></div>
+          <div class="ui-box"><div class="ui-box-title">Input Tax Credit</div><div class="ui-box-val" style="color:#16a34a;">₹25,970</div></div>
+          <div class="ui-box"><div class="ui-box-title">Net Payable</div><div class="ui-box-val" style="color:#1e40af;">₹18,250</div></div>
+        </div>
+        <table class="ui-table">
+          <thead><tr><th>Category</th><th>Taxable</th><th>IGST</th><th>CGST</th><th>SGST</th></tr></thead>
+          <tbody>
+            <tr><td>B2B Sales</td><td>₹1,82,000</td><td>₹12,600</td><td>₹15,390</td><td>₹15,390</td></tr>
+            <tr><td>B2C Sales</td><td>₹63,000</td><td>—</td><td>₹5,670</td><td>₹5,670</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;text-align:right;">
+          <div class="ui-btn ui-btn-sm">📤 Export JSON</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box"><p>⚠️ <strong>Deadline:</strong> GSTR-1 is due by 11th of next month. GSTR-3B is due by 20th of next month. Late filing attracts ₹50/day penalty.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 8: REPORTS -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2>Reports (P&L, Balance Sheet)</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📊 Profit & Loss Statement</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Reports → Profit & Loss</strong><p>Select date range (e.g., April 2025 – March 2026 for full financial year)</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Read the P&L</strong><p>Revenue − Expenses = Net Profit. If positive = profit, if negative = loss.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Print or Export</strong><p>Click "Print" to get a clean PDF for sharing with CA or bank.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📊 Receivables & Payables</div>
+    <div class="card-body">
+      <p style="font-size:13px;color:#475569;"><strong>Reports → Receivables</strong> — shows all customers who owe you money. Filter by overdue to follow up.<br/><br/><strong>Reports → Payables</strong> — shows all vendors you need to pay. Sort by due date to prioritize payments.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 9: COMPANY SETTINGS & LOGO -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <h2>Company Settings & Logo</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🏢 Setting Up Company Profile</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Settings → Company Settings</strong><p>Fill in all company details</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Basic Info tab</strong><p>Company name, legal name, GST type (Regular/Composition/Unregistered), Financial year start</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Tax Details tab</strong><p>Enter GSTIN (15 digits), PAN (10 digits), TAN (for TDS)</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Bank Details tab</strong><p>Enter your bank account details as text — appears at the bottom of invoices for customers to make payment</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🖼️ Uploading Company Logo</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Settings → Company Settings → Company Logo tab</strong><p>Click the "Company Logo" tab in settings</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Click "Upload Logo"</strong><p>Select a PNG, JPG, or SVG file from your computer. Best size: 400×200 pixels. Max 5 MB.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Logo appears on invoices automatically</strong><p>Every invoice you print will now show your company logo in the top-left corner.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 10: BACKUP -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2>Backup & Data Safety</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">💾 How to Take a Backup</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Settings → Company Settings → Backup & Restore tab</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Click "Download .db"</strong><p>A file named <code>BharatBooks-Backup-[date].db</code> will download to your Downloads folder</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Save to Google Drive</strong><p>Open drive.google.com → Upload the .db file → Create a folder named "BharatBooks Backups"</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🔄 How to Restore from Backup</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to Settings → Backup & Restore → Click "Restore"</strong><p>Select your .db backup file</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Confirm the restore</strong><p>A safety copy of current data is created automatically before restoring</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Refresh the page</strong><p>After restore completes, press F5 or Ctrl+R to reload the app</p></div></div>
+    </div>
+  </div>
+
+  <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:16px;margin:12px 0;">
+    <p style="font-size:13px;color:#dc2626;font-weight:600;">🚨 Backup Schedule Recommendation</p>
+    <ul style="font-size:13px;color:#7f1d1d;margin-top:8px;padding-left:20px;line-height:2;">
+      <li><strong>Daily:</strong> Create a Server Backup (takes 2 seconds)</li>
+      <li><strong>Weekly:</strong> Download .db file and save to Google Drive</li>
+      <li><strong>Monthly:</strong> Download .db file and save to USB/pen drive</li>
+      <li><strong>Before major data entry:</strong> Always create a server backup first</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 11: MOBILE APP -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2>Mobile App (Android)</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📱 Option 1: Install as PWA (Recommended – No APK needed)</div>
+    <div class="card-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Connect your phone to the same WiFi as the BharatBooks computer</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Find your computer's IP address</strong><p>On Windows: Press Win+R → type <code>cmd</code> → type <code>ipconfig</code> → look for IPv4 Address (e.g., 192.168.1.5)</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Open Chrome on Android</strong><p>Go to: <strong>http://192.168.1.5:5173</strong> (replace with your computer's IP)</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Install to Home Screen</strong><p>Chrome shows "Add to Home Screen" banner. Tap "Install". BharatBooks now appears as an app icon on your phone!</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📱 Option 2: Build Real APK (Advanced)</div>
+    <div class="card-body">
+      <p style="font-size:13px;color:#475569;">For a standalone APK that works without being on the same WiFi:</p>
+      <div style="background:#f8fafc;border-radius:8px;padding:12px;font-family:monospace;font-size:12px;color:#1e293b;line-height:1.8;">
+        # Install required tools<br/>
+        npm install -g @capacitor/cli<br/>
+        npm install @capacitor/core @capacitor/android<br/><br/>
+        # Initialize Capacitor<br/>
+        npx cap init BharatBooks com.bharatbooks.app<br/><br/>
+        # Build the web app first<br/>
+        npm run build<br/><br/>
+        # Add Android platform<br/>
+        npx cap add android<br/>
+        npx cap sync<br/><br/>
+        # Open in Android Studio to build APK<br/>
+        npx cap open android
+      </div>
+      <div class="tip-box" style="margin-top:12px;"><p>Requires Android Studio installed from developer.android.com/studio</p></div>
+    </div>
+  </div>
+
+  <div class="tip-box"><p>💡 <strong>Recommendation:</strong> For most users, the PWA (Option 1) is perfect. It works exactly like an app, loads fast, and requires zero installation steps.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 12: TROUBLESHOOTING -->
+<div class="section page-break">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <h2>Common Problems & Solutions</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div style="display:grid;gap:12px;">
+
+        <div style="padding:14px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
+          <p style="font-size:14px;font-weight:700;color:#92400e;">❓ "Cannot connect to server" / page won't load</p>
+          <p style="font-size:13px;color:#78350f;margin-top:6px;"><strong>Solution:</strong> Make sure both servers are running. Run <code>node server/index.js</code> and <code>npm run dev</code> in the client folder. Check that port 5000 and 5173 are not blocked by firewall.</p>
+        </div>
+
+        <div style="padding:14px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
+          <p style="font-size:14px;font-weight:700;color:#92400e;">❓ "Login failed" / wrong password</p>
+          <p style="font-size:13px;color:#78350f;margin-top:6px;"><strong>Solution:</strong> Default credentials are <code>admin</code> / <code>admin123</code>. If changed and forgotten, restore from a backup.</p>
+        </div>
+
+        <div style="padding:14px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
+          <p style="font-size:14px;font-weight:700;color:#92400e;">❓ GST amounts look wrong on invoice</p>
+          <p style="font-size:13px;color:#78350f;margin-top:6px;"><strong>Solution:</strong> Check if the customer's state matches your state. Same state = CGST+SGST. Different state = IGST. Also verify the GST% entered for each item.</p>
+        </div>
+
+        <div style="padding:14px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
+          <p style="font-size:14px;font-weight:700;color:#92400e;">❓ Logo not appearing on invoice</p>
+          <p style="font-size:13px;color:#78350f;margin-top:6px;"><strong>Solution:</strong> Go to Settings → Company Settings → Company Logo tab → Upload your logo. It will appear on all new prints immediately.</p>
+        </div>
+
+        <div style="padding:14px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
+          <p style="font-size:14px;font-weight:700;color:#92400e;">❓ Mobile app not loading / can't find server</p>
+          <p style="font-size:13px;color:#78350f;margin-top:6px;"><strong>Solution:</strong> (1) Both devices must be on same WiFi network. (2) Find computer IP via <code>ipconfig</code>. (3) Open <code>http://[IP]:5173</code> in Chrome (not Safari).</p>
+        </div>
+
+        <div style="padding:14px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
+          <p style="font-size:14px;font-weight:700;color:#92400e;">❓ Data entry lost / database corrupt</p>
+          <p style="font-size:13px;color:#78350f;margin-top:6px;"><strong>Solution:</strong> Go to Settings → Backup & Restore → Restore from your last backup file. Always keep regular backups to prevent data loss!</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Reference Card -->
+  <div style="background:linear-gradient(135deg,#1e40af,#7c3aed);color:white;border-radius:16px;padding:24px;margin-top:20px;">
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">📌 Quick Reference Card</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>New Invoice:</strong> Sales → Invoices → New Invoice</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>New Bill:</strong> Purchases → Bills → New Bill</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>GSTR-3B:</strong> GST → GSTR-3B → Select Month</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>Backup:</strong> Settings → Company → Backup tab</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>P&L Report:</strong> Reports → Profit & Loss</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>Logo:</strong> Settings → Company → Logo tab</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>Add Customer:</strong> Masters → Customers → Add</div>
+      <div style="background:rgba(255,255,255,0.15);padding:10px;border-radius:8px;"><strong>Bank Statement:</strong> Banking → Bank Statement</div>
+    </div>
+    <div style="margin-top:16px;padding:10px;background:rgba(255,255,255,0.1);border-radius:8px;font-size:12px;">
+      <strong>App URL:</strong> http://localhost:5173 (Desktop) &nbsp;|&nbsp; http://[your-IP]:5173 (Mobile)
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:30px;padding:20px;color:#94a3b8;font-size:12px;border-top:1px solid #e2e8f0;">
+    BharatBooks v1.0 · Employee Run Guide · March 2026<br/>
+    For technical support, contact your IT administrator
+  </div>
+</div>
+
+</body>
+</html>
